@@ -1,3 +1,29 @@
+// Google Analytics 4 — Johana Kruger (instalado 31/12/2026 a pedido de JH)
+(function () {
+  var GA_ID = "G-Z8F2NLEF6D";
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    var href = a.href || "";
+    if (a.hasAttribute("data-whatsapp") || href.indexOf("wa.me/") > -1 || href.indexOf("api.whatsapp.com") > -1) {
+      gtag("event", "whatsapp_click", { page_path: location.pathname, link_text: (a.textContent || "").trim().slice(0, 80) });
+    } else if (href.indexOf("tel:") === 0) {
+      gtag("event", "phone_click", { page_path: location.pathname });
+    } else if (href.indexOf("mailto:") === 0) {
+      gtag("event", "email_click", { page_path: location.pathname });
+    }
+  });
+})();
+
 // js/main.js
 document.addEventListener("DOMContentLoaded", () => {
   // Mobile nav toggle
